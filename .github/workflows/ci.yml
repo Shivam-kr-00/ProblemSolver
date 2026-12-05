@@ -2,17 +2,17 @@ name: CI test and build docker
 
 on:
   push:
-    branches: [master]
+    branches: [main]
 
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout code
-        uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Docker login
-        uses: docker/login-action@v4
+        uses: docker/login-action@v3
         with:
-          username: ${{vars.PROBLEM_SOLVER_DOCKER_USERNAME}}
-          password: ${{secrets.PROBLEM_SOLVER_DOCKER_TOKEN_SECRET}}
+          username: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}
+          password: ${{ secrets.PROBLEM_SOLVER_DOCKER_TOKEN_SECRET }}
