@@ -20,9 +20,16 @@ jobs:
           username: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}
           password: ${{ secrets.PROBLEM_SOLVER_DOCKER_TOKEN_SECRET }}
 
-      - name: Build and push
+      - name: Build and push Backend
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./backend
           push: true
-          tags: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver:latest
+          tags: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-backend:latest
+
+      - name: Build and push Frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          tags: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-frontend:latest
