@@ -39,8 +39,8 @@ jobs:
         run: npm test
         env:
           NODE_ENV: test
-          MONGO_URI: mongodb://localhost:27017/problemsolver_test
-          REDIS_URL: redis://localhost:6379
+          MONGODB_URI: mongodb://localhost:27017/problemsolver_test
+          UPSTASH_REDIS_URL: redis://localhost:6379
           JWT_SECRET: test_jwt_secret
 
   build_and_push:
