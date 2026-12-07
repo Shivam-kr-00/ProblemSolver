@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: problem-solver-frontend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: problem-solver-frontend
+
+  template:
+    metadata:
+      labels:
+        app: problem-solver-frontend
+
+    spec:
+      containers:
+        - name: problemfinder-frontend
+          image: problemfinder-frontend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80

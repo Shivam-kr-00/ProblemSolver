@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: problem-solver-backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: problem-solver-backend
+
+  template:
+    metadata:
+      labels:
+        app: problem-solver-backend
+
+    spec:
+      containers:
+        - name: problemfinder-backend
+          image: problemfinder-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: problem-solver-secrets
