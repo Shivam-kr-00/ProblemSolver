@@ -9,6 +9,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
     defaults:
       run:
         working-directory: ./backend
@@ -30,6 +39,9 @@ jobs:
         run: npm test
         env:
           NODE_ENV: test
+          MONGO_URI: mongodb://localhost:27017/problemsolver_test
+          REDIS_URL: redis://localhost:6379
+          JWT_SECRET: test_jwt_secret
 
   build_and_push:
     needs: test
