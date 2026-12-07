@@ -4,10 +4,12 @@ import { env } from './env.js';
 let redisClient;
 
 if (!global.redis) {
+  const isTls = env.upstashRedisUrl?.startsWith('rediss://');
+
   global.redis = new Redis(env.upstashRedisUrl, {
     maxRetriesPerRequest: null,
     enableOfflineQueue: false,
-    tls: {}, // IMPORTANT for Upstash //it enables TLS means secure connection
+    ...(isTls && { tls: {} }), // Enables TLS for Upstash (rediss://), skips it for local/CI (redis://)
   });
 }
 
