@@ -42,6 +42,8 @@ jobs:
           MONGODB_URI: mongodb://localhost:27017/problemsolver_test
           UPSTASH_REDIS_URL: redis://localhost:6379
           JWT_SECRET: test_jwt_secret
+          ACCESS_TOKEN_SECRET: test_access_secret_key
+          REFRESH_TOKEN_SECRET: test_refresh_secret_key
 
   build_and_push:
     needs: test
