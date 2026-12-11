@@ -66,12 +66,21 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./backend
+          file: ./backend/Dockerfile.prod
           push: true
-          tags: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-backend:latest
+          tags: |
+            ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-backend:latest
+            ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-backend:${{ github.sha }}
 
       - name: Build and push Frontend
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
+          file: ./frontend/Dockerfile.prod
           push: true
-          tags: ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-frontend:latest
+          tags: |
+            ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-frontend:latest
+            ${{ vars.PROBLEM_SOLVER_DOCKER_USERNAME }}/problem-solver-frontend:${{ github.sha }}
+
+      - name: Trigger Render Backend Deployment
+        run: curl -f -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}"
